@@ -1,0 +1,286 @@
+#Universidad Nacional de Costa Rica
+#Tema: Lista Enlazada Simple
+#Entregable: Laboratorio #1 Valor 8%
+#Fecha: 31 de julio1 del 2026
+#Profesora: Irene Hernandez Ruiz
+#Alumnos: Javier Saavedra Saravia 118850590
+#         Alissa Zamora Tavera 119000106
+
+class Nodo:
+
+    def __init__(self, dato):
+        self.dato = dato
+        self.siguiente = None
+
+
+class ListaSimpleEnlazada:
+
+    def __init__(self):
+        self.inicio = None
+
+
+    def insertarAlInicio(self, dato):
+        nuevo_nodo = Nodo(dato)
+        nuevo_nodo.siguiente = self.inicio
+        self.inicio = nuevo_nodo
+
+
+    def insertarAlFinal(self, dato):
+        nuevo_nodo = Nodo(dato)
+        if self.inicio is None:
+            self.inicio = nuevo_nodo
+            return
+        actual = self.inicio
+        while actual.siguiente is not None:
+            actual = actual.siguiente
+        actual.siguiente = nuevo_nodo
+
+
+    def insertarEnPosicion(self, dato, posicion):
+        if not isinstance(posicion, int):
+            raise TypeError("La posición debe ser un número entero")
+        if posicion < 0:
+            raise IndexError("Posición fuera de rango")
+        if posicion == 0:
+            self.insertarAlInicio(dato)
+            return
+        nuevo_nodo = Nodo(dato)
+        actual = self.inicio
+        for _ in range(posicion - 1):
+            if actual is None:
+                raise IndexError("Posición fuera de rango")
+            actual = actual.siguiente
+        if actual is None:
+            raise IndexError("Posición fuera de rango")
+        nuevo_nodo.siguiente = actual.siguiente
+        actual.siguiente = nuevo_nodo
+
+    def insertarAlMedio(self, dato):
+        actual = self.inicio
+        cantidad = 0
+
+        while actual is not None:
+            cantidad += 1
+            actual = actual.siguiente
+
+        posicionMedio = cantidad // 2
+        self.insertarEnPosicion(dato, posicionMedio)
+
+    def eliminarAlInicio(self):
+        if self.inicio is None:
+            raise IndexError("La lista está vacía")
+        nodo_eliminado = self.inicio
+        self.inicio = self.inicio.siguiente
+        nodo_eliminado.siguiente = None
+        return nodo_eliminado.dato
+
+
+    def eliminarEnPosicion(self, posicion):
+        if not isinstance(posicion, int):
+            raise TypeError("La posición debe ser un número entero")
+        if posicion < 0:
+            raise IndexError("Posición fuera de rango")
+        if self.inicio is None:
+            raise IndexError("La lista está vacía")
+        if posicion == 0:
+            return self.eliminarAlInicio()
+        actual = self.inicio
+        for _ in range(posicion - 1):
+            if actual is None:
+                raise IndexError("Posición fuera de rango")
+            actual = actual.siguiente
+        if actual is None or actual.siguiente is None:
+            raise IndexError("Posición fuera de rango")
+        nodo_eliminado = actual.siguiente
+        actual.siguiente = nodo_eliminado.siguiente
+        nodo_eliminado.siguiente = None
+
+        return nodo_eliminado.dato
+
+    def eliminarAlFinal(self):
+        if self.inicio is None:
+            raise IndexError("La lista está vacía")
+        if self.inicio.siguiente is None:
+            dato_eliminado = self.inicio.dato
+            self.inicio = None
+            return dato_eliminado
+        actual = self.inicio
+        while actual.siguiente.siguiente is not None:
+            actual = actual.siguiente
+        nodo_eliminado = actual.siguiente
+        actual.siguiente = None
+
+        return nodo_eliminado.dato
+
+    def estaVacia(self):
+        return self.inicio is None
+
+    def buscar(self, valor):
+        actual = self.inicio
+        posicion = 0
+        while actual is not None:
+            if actual.dato == valor:
+                return posicion
+            actual = actual.siguiente
+            posicion += 1
+
+        return None
+    def buscarTodasLasPosiciones(self, valor):
+        actual = self.inicio
+        posicion = 0
+        posiciones = []
+
+        while actual is not None:
+            if actual.dato == valor:
+                posiciones.append(posicion)
+
+            actual = actual.siguiente
+            posicion += 1
+
+        return posiciones
+
+    def obtenerEnPosicion(self, posicion):
+        if not isinstance(posicion, int):
+            raise TypeError("La posición debe ser un número entero")
+        if posicion < 0:
+            raise IndexError("Posición fuera de rango")
+        actual = self.inicio
+        indice = 0
+        while actual is not None:
+            if indice == posicion:
+                return actual
+            actual = actual.siguiente
+            indice += 1
+
+        raise IndexError("Posición fuera de rango")
+
+    def mostrar(self):
+        actual = self.inicio
+        while actual is not None:
+            print(actual.dato, end=" -> ")
+            actual = actual.siguiente
+        print("None")
+
+    def menu(self):
+
+        while True:
+            print("\n------------- MENÚ -------------")
+            print("1. Insertar al inicio")
+            print("2. Insertar en una posición")
+            print("3. Insertar al medio")
+            print("4. Insertar al final")
+            print("5. Eliminar al inicio")
+            print("6. Eliminar en una posición")
+            print("7. Eliminar al final")
+            print("8. Buscar un elemento")
+            print("9. Buscar todas las posiciones")
+            print("10. Mostrar la lista")
+            print("11. Comprobar si la lista está vacía")
+            print("12. Salir")
+            print("--------------------------------")
+
+            try:
+                opcion = int(input("Seleccione una opción: "))
+
+                match opcion:
+                    case 1:
+                        valor = int(input("Ingrese el valor: "))
+                        self.insertarAlInicio(valor)
+
+                        print("Valor insertado correctamente.")
+                        self.mostrar()
+
+                    case 2:
+                        valor = int(input("Ingrese el valor: "))
+                        posicion = int(input("Ingrese la posición: "))
+
+                        self.insertarEnPosicion(valor, posicion)
+
+                        print("Valor insertado correctamente.")
+                        self.mostrar()
+                    case 3:
+                        valor = int(input("Ingrese el valor: "))
+                        self.insertarAlMedio(valor)
+                        print("Valor insertado al medio.")
+                        self.mostrar()
+                    case 4:
+                        valor = int(input("Ingrese el valor: "))
+                        self.insertarAlFinal(valor)
+
+                        print("Valor insertado correctamente.")
+                        self.mostrar()
+
+                    case 5:
+                        dato_eliminado = self.eliminarAlInicio()
+
+                        print("Se eliminó:", dato_eliminado)
+                        self.mostrar()
+
+                    case 6:
+                        posicion = int(
+                            input("Ingrese la posición que desea eliminar: ")
+                        )
+
+                        dato_eliminado = self.eliminarEnPosicion(posicion)
+
+                        print("Se eliminó:", dato_eliminado)
+                        self.mostrar()
+
+                    case 7:
+                        dato_eliminado = self.eliminarAlFinal()
+
+                        print("Se eliminó:", dato_eliminado)
+                        self.mostrar()
+
+                    case 8:
+                        valor = int(
+                            input("Ingrese el valor que desea buscar: ")
+                        )
+
+                        posicion = self.buscar(valor)
+
+                        if posicion is not None:
+                            print(
+                                "El elemento se encuentra en la posición:",
+                                posicion
+                            )
+                        else:
+                            print(
+                                "El elemento no se encuentra en la lista."
+                            )
+                    case 9:
+                        valor = int(input("Ingrese el valor que desea buscar: "))
+                        posiciones = self.buscarTodasLasPosiciones(valor)
+
+                        if posiciones:
+                            print("El elemento se encuentra en las posiciones:", posiciones)
+                        else:
+                            print("El elemento no se encuentra en la lista.")
+
+                    case 10:
+                        print("Lista actual:")
+                        self.mostrar()
+
+                    case 11:
+                        if self.estaVacia():
+                            print("La lista está vacía.")
+                        else:
+                            print("La lista contiene elementos.")
+
+                    case 12:
+                        print("Programa finalizado.")
+                        break
+
+                    case _:
+                        print("Seleccione una opción válida.")
+
+            except ValueError:
+                print("Debe ingresar números enteros.")
+
+            except IndexError as error:
+                print("Error:", error)
+
+
+if __name__ == "__main__":
+    lista = ListaSimpleEnlazada()
+    lista.menu()
